@@ -14,12 +14,13 @@ Before submitting a skill, ask yourself:
 
 ## Skill File Format
 
-Each skill is a Markdown file in the `skills/` directory. The filename becomes the command name (e.g., `build.md` → `/build`).
+Each skill is a folder inside its category in `skills/`, holding a `SKILL.md` file — the standard [Claude Code skills](https://code.claude.com/docs/en/skills) format. The folder name becomes the command name (e.g., `skills/engineering/build/SKILL.md` → `/build`).
 
 ### Structure
 
 ```markdown
 ---
+name: skill-name
 description: One-line description shown in skill selection menus
 ---
 
@@ -49,7 +50,7 @@ Brief description of what this skill does, when to use it, and what makes it dif
 ## Submission Process
 
 1. Fork the repo
-2. Create your skill file in `skills/`
+2. Create your skill at `skills/<category>/<skill-name>/SKILL.md`, with `name:` matching the folder name
 3. Test it thoroughly in Claude Code on real tasks
 4. Submit a PR with:
    - The skill file
@@ -62,6 +63,7 @@ Brief description of what this skill does, when to use it, and what makes it dif
 - **Hyphenated** if two words are unavoidable: `threat-model`
 - **Verb-first** preferred: describes what the skill DOES
 - **Short** — if you need more than 2 words, rethink the name
+- **Not taken by Claude Code** — check the [list of built-in commands](https://code.claude.com/docs/en/commands) first. A skill named like a built-in command (`debug`, `plan`, `review`, `design`…) replaces it for everyone who installs the repo, and a skill named `ship`, `ship-local`, or `steward` never loads at all
 
 ## What We Don't Accept
 
