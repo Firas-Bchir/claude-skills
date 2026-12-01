@@ -57,6 +57,8 @@ Brief description of what this skill does, when to use it, and what makes it dif
    - A brief description of what problem it solves
    - An example of the skill in action (input → output)
 
+**The production-readiness files** (`skills/production/`, `agents/dev-auditor.md`, `dev-standard/`) are published copies of the author's working versions. Propose a change to them in an issue or a PR; an accepted change is made in the working version and published from there.
+
 ## Naming Conventions
 
 - **Lowercase, single word** when possible: `build`, `hack`, `fix`

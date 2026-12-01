@@ -1,6 +1,6 @@
 # Skills
 
-36 expert-level workflows organized by domain.
+38 expert-level workflows organized by domain.
 
 | Category | Skills | Focus |
 |----------|--------|-------|
@@ -13,3 +13,4 @@
 | [Data](data/) | sql, schema, pipeline | Databases and data flows |
 | [Product](product/) | prd, pitch, estimate, prioritize | Strategy and planning |
 | [Learning](learning/) | learn, interview, convert | Teaching and porting |
+| [Production](production/) | dev-intelligence, dev-audit | Production readiness: prevent problems, then audit for them |

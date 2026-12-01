@@ -23,9 +23,25 @@ mkdir -p ~/.claude/skills
 
 # Copy every skill folder
 for d in claude-skills/skills/*/*/; do cp -R "${d%/}" ~/.claude/skills/; done
+
+# The two production-readiness skills also need their shared standard,
+# the auditor agent and the auditor's read-only lock (needs Python 3)
+mkdir -p ~/.claude/dev-standard ~/.claude/agents
+cp claude-skills/dev-standard/STANDARD.md claude-skills/dev-standard/auditor_guard.py ~/.claude/dev-standard/
+cp claude-skills/agents/dev-auditor.md ~/.claude/agents/
 ```
 
-That's it. Open Claude Code and type `/` — you'll see all 36 skills ready to use.
+**Last step, for `/dev-intelligence` and `/dev-audit`:** let Claude Code read the standard. Add this rule to `~/.claude/settings.json` (merge it into your existing `permissions.allow` list if you have one) — without it, both skills stop when they try to load the standard:
+
+```json
+{
+  "permissions": {
+    "allow": ["Read(~/.claude/dev-standard/**)"]
+  }
+}
+```
+
+That's it. Open Claude Code and type `/` — you'll see all 38 skills ready to use.
 
 > A skill you already have with the same name (for example your own `fix`) is replaced by the copy. No skill here shares a name with Claude Code's own commands, so none of them hides a built-in one.
 
@@ -166,6 +182,15 @@ Everything after the command name becomes the skill's input, so be specific abou
 | [`/interview`](skills/learning/interview/SKILL.md) | Interview architect | Designs technical interview questions, evaluates approaches, provides structured feedback. |
 | [`/convert`](skills/learning/convert/SKILL.md) | Code converter | Ports code between languages/frameworks preserving logic, idioms, and edge case handling. |
 
+### [Production Readiness](skills/production/)
+
+Two skills built on one shared [104-point standard](dev-standard/STANDARD.md): one prevents problems while you build, the other finds them afterwards. They need the extra install steps above, and install per user only (they read the standard from `~/.claude/dev-standard/`).
+
+| Skill | Short Description | What It Does |
+|-------|-------------------|--------------|
+| [`/dev-intelligence`](skills/production/dev-intelligence/SKILL.md) | Senior-engineer judgment | Before non-trivial work: finds the requirements, risks and edge cases the request didn't mention, picks the simplest correct design, and keeps production rules active while coding. Claude starts it on its own for non-trivial changes. |
+| [`/dev-audit`](skills/production/dev-audit/SKILL.md) | Independent audit | Launches a fresh, read-only [auditor agent](agents/dev-auditor.md) — its shell commands pass through a [lock](dev-standard/auditor_guard.py) — then fixes the BLOCKER/HIGH problems the change caused, with regression tests, re-audits, and logs every finding. Runs only when you type it: `/dev-audit`, `/dev-audit project`, `/dev-audit deep project`. One auditor typically takes 10–30 minutes and about 250k tokens; `deep` runs several in parallel. |
+
 ## Staying Updated
 
 Pull the latest skills anytime:
@@ -175,6 +200,8 @@ cd claude-skills && git pull
 
 # Re-copy to your skills directory
 for d in skills/*/*/; do cp -R "${d%/}" ~/.claude/skills/; done
+cp dev-standard/STANDARD.md dev-standard/auditor_guard.py ~/.claude/dev-standard/
+cp agents/dev-auditor.md ~/.claude/agents/
 ```
 
 ## What Makes a Great Skill
